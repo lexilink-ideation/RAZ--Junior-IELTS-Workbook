@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edison’s Inventions — RAZ Vocabulary Workbook</title>
+
+
+<style>
+  :root{
+    --teal-dark:#0f3d3e;--teal:#1f7a72;--teal-light:#5fb3a8;--blue:#2f6f9e;
+    --sand:#fbf6ec;--card:#ffffff;--accent:#ffb347;--accent2:#e8895c;
+    --text:#1c2b2d;--muted:#5b7674;--radius:18px;--shadow:0 6px 20px rgba(15,61,62,0.10);
+  }
+  *{box-sizing:border-box;}html,body{margin:0;padding:0;}
+  body{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;background:linear-gradient(160deg,var(--sand) 0%,#eef6f4 60%,#e6f3ef 100%);color:var(--text);line-height:1.6;padding-bottom:60px;}
+  header{background:linear-gradient(120deg,var(--teal-dark),var(--teal) 70%,var(--teal-light));color:#fff;padding:28px 20px 22px;border-radius:0 0 32px 32px;box-shadow:var(--shadow);text-align:center;}
+  .studio-name{font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;opacity:0.85;font-weight:700;}
+  header h1{margin:6px 0 4px;font-size:2.1rem;font-weight:800;}
+  header .subtitle{font-size:0.95rem;opacity:0.92;font-weight:500;}
+  .header-meta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .meta-pill{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:999px;padding:6px 16px;font-size:0.85rem;font-weight:600;}
+  .meta-pill.level{background:var(--accent);color:#3a2400;border:none;}
+  .progress-wrap{max-width:880px;margin:18px auto 0;padding:0 16px;}
+  .progress-track{display:flex;background:var(--card);border-radius:999px;box-shadow:var(--shadow);padding:6px;gap:4px;overflow-x:auto;}
+  .progress-step{flex:1;min-width:74px;text-align:center;font-size:0.72rem;font-weight:700;color:var(--muted);padding:8px 4px;border-radius:999px;cursor:pointer;transition:all 0.25s ease;white-space:nowrap;}
+  .progress-step.active{background:linear-gradient(120deg,var(--teal),var(--teal-light));color:#fff;box-shadow:0 3px 10px rgba(31,122,114,0.35);}
+  .progress-step .check{display:inline-block;margin-left:4px;color:var(--accent2);font-weight:900;}
+  .progress-step.active .check{color:#fff;}
+  main{max-width:880px;margin:24px auto;padding:0 16px;}
+  .section{display:none;animation:fadeIn 0.4s ease;}
+  .section.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .section-title .num{background:var(--teal);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;box-shadow:var(--shadow);flex-shrink:0;}
+  .section-title h2{margin:0;font-size:1.5rem;color:var(--teal-dark);font-weight:800;}
+  .section-sub{color:var(--muted);font-size:0.92rem;margin:-12px 0 18px 50px;}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px;}
+  .vocab-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;border:2px solid transparent;transition:border-color 0.25s ease,transform 0.15s ease;}
+  .vocab-card:hover{transform:translateY(-2px);border-color:var(--teal-light);}
+  .vocab-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;gap:12px;}
+  .vocab-head-left{display:flex;align-items:center;gap:14px;}
+  .vocab-emoji{font-size:1.8rem;}
+  .vocab-word{font-size:1.25rem;font-weight:800;color:var(--teal-dark);}
+  .vocab-pos{font-size:0.8rem;color:var(--muted);font-weight:600;margin-left:6px;}
+  .vocab-cn{font-size:1.05rem;color:var(--blue);font-weight:700;background:#eaf4f2;padding:4px 12px;border-radius:999px;}
+  .vocab-arrow{font-size:1.2rem;color:var(--teal);transition:transform 0.3s ease;}
+  .vocab-card.open .vocab-arrow{transform:rotate(180deg);}
+  .vocab-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;padding:0 20px;background:#f6fbfa;}
+  .vocab-card.open .vocab-body{max-height:300px;padding:14px 20px 18px;}
+  .vocab-body .label{font-weight:800;color:var(--teal);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px;}
+  .vocab-body .label:first-child{margin-top:0;}
+  .vocab-example{font-style:italic;color:var(--text);background:#fff;border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px;margin-top:4px;}
+  .story-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden;margin-bottom:16px;}
+  .story-img-wrap{width:100%;background:#e6f3ef;display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px;font-size:0.85rem;color:var(--muted);text-align:center;}
+  .story-text{padding:18px 22px;font-size:1.15rem;}
+  .story-page-num{font-weight:800;color:var(--teal-light);font-size:0.8rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+  .story-text mark{background:var(--accent);color:var(--teal-dark);border-radius:6px;padding:0 4px;font-weight:800;}
+  .q-block{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px;margin-bottom:14px;}
+  .q-num{font-weight:800;color:var(--blue);margin-right:6px;}
+  .q-text{font-weight:700;margin-bottom:10px;}
+  .tf-options,.mc-options{display:flex;flex-wrap:wrap;gap:10px;}
+  .opt-btn{border:2px solid var(--teal-light);background:#fff;color:var(--teal-dark);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;transition:all 0.2s ease;font-size:0.95rem;}
+  .opt-btn:hover{background:#eaf4f2;}
+  .opt-btn.correct{background:#cdeede;border-color:#3eb489;color:#0f3d3e;}
+  .opt-btn.wrong{background:#fbe0db;border-color:#e8895c;color:#7a2e1c;}
+  .opt-btn.disabled{pointer-events:none;opacity:0.85;}
+  .feedback{margin-top:8px;font-weight:700;font-size:0.92rem;min-height:20px;}
+  .feedback.correct-text{color:#1f7a4f;}
+  .feedback.wrong-text{color:#c0492f;}
+  .short-answer textarea{width:100%;border:2px solid var(--teal-light);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:1rem;resize:vertical;min-height:60px;}
+  .hint-btn{margin-top:8px;background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:0.88rem;padding:0;}
+  .hint-box{margin-top:6px;background:#eaf4f2;border-radius:10px;padding:8px 12px;font-size:0.9rem;color:var(--teal-dark);display:none;}
+  .hint-box.show{display:block;}
+  .practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:560px){.practice-grid{grid-template-columns:1fr;}}
+  .match-item{background:#fff;border:2px solid var(--teal-light);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;text-align:center;transition:all 0.2s;}
+  .match-item.selected{background:var(--teal-light);color:#fff;}
+  .match-item.matched{background:#cdeede;border-color:#3eb489;color:#0f3d3e;pointer-events:none;}
+  .match-item.shake{animation:shake 0.4s;border-color:#e8895c;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .blank-input{border:none;border-bottom:3px dotted var(--teal);background:#eaf4f2;font-weight:800;font-size:1rem;text-align:center;width:130px;padding:4px 6px;border-radius:6px;font-family:inherit;}
+  .blank-input.correct{background:#cdeede;border-bottom-color:#3eb489;}
+  .blank-input.wrong{background:#fbe0db;border-bottom-color:#e8895c;}
+  .word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .word-chip{background:var(--teal);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;cursor:grab;user-select:none;font-size:0.92rem;}
+  .word-chip.used{opacity:0.35;cursor:default;}
+  .dz{border:2px dashed var(--teal-light);border-radius:10px;padding:4px 10px;min-width:110px;display:inline-block;text-align:center;min-height:32px;vertical-align:middle;font-weight:800;color:var(--teal-dark);background:#f6fbfa;}
+  .dz.filled{background:#cdeede;border-style:solid;border-color:#3eb489;}
+  .check-btn,.reset-btn,.nav-btn{background:linear-gradient(120deg,var(--teal),var(--teal-light));color:#fff;border:none;border-radius:999px;padding:10px 26px;font-weight:800;font-size:0.95rem;cursor:pointer;box-shadow:0 4px 12px rgba(31,122,114,0.3);transition:transform 0.15s ease;}
+  .check-btn:hover,.reset-btn:hover,.nav-btn:hover{transform:translateY(-2px);}
+  .reset-btn{background:linear-gradient(120deg,#c0c8c6,#9bb0ad);box-shadow:none;}
+  .speak-level{margin-bottom:18px;}
+  .speak-level h3{color:var(--blue);font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .speak-q{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 18px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+  .speak-q .mic{font-size:1.3rem;}
+  .scramble-words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .scramble-chip{background:#fff;border:2px solid var(--teal);color:var(--teal-dark);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;}
+  .answer-line{min-height:46px;border:2px dashed var(--teal-light);border-radius:10px;background:#f6fbfa;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;}
+  .answer-line .scramble-chip{cursor:pointer;border-color:#3eb489;background:#cdeede;}
+  .frame{background:#f6fbfa;border-radius:12px;padding:14px;margin:10px 0;}
+  .frame input[type=text]{border:none;border-bottom:2px solid var(--teal);background:transparent;font-weight:700;font-family:inherit;font-size:1rem;padding:2px 6px;width:140px;}
+  textarea.paragraph{width:100%;min-height:120px;border:2px solid var(--teal-light);border-radius:12px;padding:12px;font-family:inherit;font-size:1rem;resize:vertical;}
+  .word-counter{font-size:0.85rem;color:var(--muted);margin-top:6px;}
+  .vocab-tracker{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .track-chip{border:2px solid var(--teal-light);border-radius:999px;padding:5px 14px;font-size:0.85rem;font-weight:700;color:var(--muted);}
+  .track-chip.used{background:var(--accent);border-color:var(--accent);color:#3a2400;}
+  .review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media(max-width:560px){.review-grid{grid-template-columns:1fr;}}
+  .review-card h3{margin:0 0 8px;color:var(--teal-dark);font-size:1.05rem;display:flex;align-items:center;gap:8px;}
+  .star-word{display:inline-block;background:var(--accent);color:#3a2400;border-radius:8px;padding:4px 10px;font-weight:800;margin:4px 4px 0 0;}
+  .pattern-line{background:#eaf4f2;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:600;}
+  .footer-nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px;}
+  .nav-btn.secondary{background:#fff;color:var(--teal-dark);border:2px solid var(--teal-light);box-shadow:none;}
+  .nav-btn:disabled{opacity:0.4;pointer-events:none;}
+  ::selection{background:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="studio-name">Lexilink Ideation IELTS Studio</div>
+  
+  <h1>💡 Edison’s Inventions</h1>
+  <div class="subtitle">RAZ Vocabulary Workbook · For ESL Learners · Vocabulary Through Reading</div>
+  <div class="header-meta">
+    
+    <div class="meta-pill level">Level J (RAZ)</div>
+    <div class="meta-pill">Reader: Edison’s Inventions</div>
+    <div class="meta-pill">Interactive Exercises</div>
+    <div class="meta-pill">Story-Based Learning</div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track">
+    <div class="progress-step active" data-section="0">1 Vocabulary <span class="check">✓</span></div>
+    <div class="progress-step" data-section="1">2 Story <span class="check">✓</span></div>
+    <div class="progress-step" data-section="2">3 Comprehension <span class="check">✓</span></div>
+    <div class="progress-step" data-section="3">4 Practice <span class="check">✓</span></div>
+    <div class="progress-step" data-section="4">5 Speaking <span class="check">✓</span></div>
+    <div class="progress-step" data-section="5">6 Writing <span class="check">✓</span></div>
+    <div class="progress-step" data-section="6">7 Review <span class="check">✓</span></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 1: VOCABULARY
+  Add one .vocab-card per word (aim for 8–10 words).
+  Each card: emoji · word · (pos) · Chinese · simple meaning · example sentence
+═══════════════════════════════════════════════════════════ -->
+<section class="section active" data-section="0">
+  <div class="section-title"><div class="num">1</div><h2>Vocabulary</h2></div>
+  <div class="section-sub">Tap each card to learn the word! 点击单词卡查看意思！</div>
+
+  
+
+  <div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">👨‍🔬</span><span><span class="vocab-word">inventor</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">发明家</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>a person who makes something new for the first time</div><div class="label">Example</div><div class="vocab-example">Thomas Edison was an inventor.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">💡</span><span><span class="vocab-word">invent</span><span class="vocab-pos">(v.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">发明</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>to make something new that nobody made before</div><div class="label">Example</div><div class="vocab-example">He invented many things.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">⚙️</span><span><span class="vocab-word">machine</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">机器</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>a thing that uses energy to help people do work</div><div class="label">Example</div><div class="vocab-example">The telegraph was a machine that sent a message.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">📠</span><span><span class="vocab-word">telegraph</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">电报；电报机</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>a machine that sends messages over wires with long and short beeps</div><div class="label">Example</div><div class="vocab-example">There he learned to use the telegraph.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">✉️</span><span><span class="vocab-word">message</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">信息；消息</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>words or news that you send to someone</div><div class="label">Example</div><div class="vocab-example">The message came in long and short beeps.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">📻</span><span><span class="vocab-word">phonograph</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">留声机</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>an old machine that can record sound and play it back</div><div class="label">Example</div><div class="vocab-example">He invented the phonograph.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🎙️</span><span><span class="vocab-word">record</span><span class="vocab-pos">(v.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">录制；录音</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>to save sounds so you can play them again later</div><div class="label">Example</div><div class="vocab-example">People could record and play back sound with this machine.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🔌</span><span><span class="vocab-word">electric</span><span class="vocab-pos">(adj.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">电的；用电的</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>working by using electricity</div><div class="label">Example</div><div class="vocab-example">He invented an electric light.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🛡️</span><span><span class="vocab-word">safe</span><span class="vocab-pos">(adj.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">安全的</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>not dangerous; it will not hurt you</div><div class="label">Example</div><div class="vocab-example">He made a safe electric light.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🔋</span><span><span class="vocab-word">batteries</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">电池</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>objects that give power to things</div><div class="label">Example</div><div class="vocab-example">He invented batteries that ran cars and other machines.</div></div></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 2: STORY
+  One .story-card per page spread.
+  story-img-wrap: emoji + description of the photo in the book
+  story-text: actual page text with target words wrapped in <mark>
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="1">
+  <div class="section-title"><div class="num">2</div><h2>Story</h2></div>
+  <div class="section-sub">Read the story. Target words are <mark>highlighted</mark>. 多读几次！</div>
+
+  
+
+  <div class="story-card"><div class="story-page"><div class="story-img-wrap">🧔 An old photo of Thomas Edison, the “Wizard of Menlo Park”</div><div class="story-text"><div class="story-page-num">Page 4</div>Who Was Thomas Edison?<br>Thomas Edison was an <mark>inventor</mark>.<br>He lived from 1847 to 1931.<br>He <mark>invented</mark> many things.<br>We still use some things he <mark>invented</mark> today.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">📚 Young Thomas Edison — his mother taught him at home</div><div class="story-text"><div class="story-page-num">Page 5</div>Early Life<br>Thomas did not go to school much, but he loved to read.<br>He quit school when he was twelve.<br>He went to work on trains.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">📠 A telegraph worker sends a message from the top of a building</div><div class="story-text"><div class="story-page-num">Page 6</div>There he learned to use the <mark>telegraph</mark>.<br>The <mark>telegraph</mark> was a <mark>machine</mark> that sent a <mark>message</mark>.<br>The <mark>message</mark> came in long and short beeps.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🔤 Edison’s telegraph made it easy to send and read messages</div><div class="story-text"><div class="story-page-num">Page 7</div>Thomas did not hear well.<br>He could not always hear the beeps.<br>He <mark>invented</mark> a <mark>machine</mark> that changed the beeps to letters.<br>Thomas was an <mark>inventor</mark>!</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">📻 Edison listens to his phonograph</div><div class="story-text"><div class="story-page-num">Page 8</div>The <mark>Phonograph</mark><br>Thomas <mark>invented</mark> many things.<br>He <mark>invented</mark> the <mark>phonograph</mark>.<br>People could <mark>record</mark> and play back sound with this <mark>machine</mark>.<br>They did not think it was real!<br>They thought another person was talking.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🕯️ Early electric lights that burned out quickly and used a lot of energy</div><div class="story-text"><div class="story-page-num">Page 9</div>The <mark>Electric</mark> Light<br>Thomas <mark>invented</mark> many things.<br>He <mark>invented</mark> an <mark>electric</mark> light.<br>At that time, <mark>electric</mark> lights cost a lot and were not <mark>safe</mark>.<br>Other people had tried to make a <mark>safe</mark> light that many people could buy.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">💡 Edison celebrates fifty years of the light bulb in 1929</div><div class="story-text"><div class="story-page-num">Page 10</div>Thomas tried many times, too.<br>He did not quit.<br>He made a <mark>safe</mark> <mark>electric</mark> light.<br>His light did not cost much to make.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🌍 City lights — Edison worked to bring electricity to people</div><div class="story-text"><div class="story-page-num">Page 11</div>Thomas then worked to bring electricity to people.<br>His lights would later be used around the world.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🎥 A man looks through one of Edison’s early film cameras in 1912</div><div class="story-text"><div class="story-page-num">Page 12</div>The Movies<br>Thomas <mark>invented</mark> many things.<br>He <mark>invented</mark> a <mark>machine</mark> that took pictures quickly.<br>He also <mark>invented</mark> a <mark>machine</mark> that showed the pictures on a screen.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🎬 Edison’s first machine for playing movies, with sound tubes for the ears</div><div class="story-text"><div class="story-page-num">Page 13</div>The <mark>machine</mark> quickly showed the pictures one after the other.<br>The things in the pictures looked as if they were moving.<br>Thomas had <mark>invented</mark> movies!</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🔋 Edison’s batteries and a timeline of his big inventions</div><div class="story-text"><div class="story-page-num">Page 14</div>Other Inventions<br>Thomas <mark>invented</mark> many more things.<br>He <mark>invented</mark> <mark>batteries</mark> that ran cars and other <mark>machines</mark>.<br>He <mark>invented</mark> phone parts that are still used today.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🔬 Edison helped invent a machine that took close-up pictures of small things</div><div class="story-text"><div class="story-page-num">Page 15</div>Amazing Edison<br>Thomas <mark>invented</mark> over one thousand things!<br>People still talk about him and the things he <mark>invented</mark>.</div></div></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 3: COMPREHENSION
+  A: 5 True/False questions
+  B: 5 Multiple Choice (3 options each) — checkTF(btn, isCorrect)
+  C: 3 Short Answer with optional hints
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="2">
+  <div class="section-title"><div class="num">3</div><h2>Reading Comprehension</h2></div>
+  <div class="section-sub">Answer the questions about the story.</div>
+
+  <h3 style="color:var(--blue);">A · True or False 判断对错</h3>
+  
+
+  <div class="q-block"><div class="q-text"><span class="q-num">1.</span>Thomas Edison was an inventor.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,true)">True</button><button class="opt-btn" onclick="checkTF(this,false)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">2.</span>Thomas quit school when he was twelve.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,true)">True</button><button class="opt-btn" onclick="checkTF(this,false)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">3.</span>The telegraph message came in songs and pictures.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,false)">True</button><button class="opt-btn" onclick="checkTF(this,true)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">4.</span>Thomas made a safe electric light on his first try.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,false)">True</button><button class="opt-btn" onclick="checkTF(this,true)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">5.</span>Thomas invented over one thousand things.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,true)">True</button><button class="opt-btn" onclick="checkTF(this,false)">False</button></div><div class="feedback"></div></div>
+
+  <h3 style="color:var(--blue);margin-top:24px;">B · Multiple Choice 选择题</h3>
+  
+
+  <div class="q-block"><div class="q-text"><span class="q-num">1.</span>What did the telegraph send?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">pictures</button><button class="opt-btn" onclick="checkTF(this,true)">a message</button><button class="opt-btn" onclick="checkTF(this,false)">food</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">2.</span>Why could Thomas not always hear the beeps?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,true)">He did not hear well.</button><button class="opt-btn" onclick="checkTF(this,false)">The room was too loud.</button><button class="opt-btn" onclick="checkTF(this,false)">He was asleep.</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">3.</span>What could people do with the phonograph?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">take pictures</button><button class="opt-btn" onclick="checkTF(this,true)">record and play back sound</button><button class="opt-btn" onclick="checkTF(this,false)">run cars</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">4.</span>At that time, electric lights were…</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">cheap and safe</button><button class="opt-btn" onclick="checkTF(this,true)">expensive and not safe</button><button class="opt-btn" onclick="checkTF(this,false)">very small</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">5.</span>What did Edison’s batteries run?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,true)">cars and other machines</button><button class="opt-btn" onclick="checkTF(this,false)">only phones</button><button class="opt-btn" onclick="checkTF(this,false)">only trains</button></div><div class="feedback"></div></div>
+
+  <h3 style="color:var(--blue);margin-top:24px;">C · Short Answer 简答题</h3>
+  
+
+  <div class="q-block short-answer"><div class="q-text"><span class="q-num">1.</span>What did Thomas invent when he could not hear the beeps well?</div><textarea placeholder="Type your answer here..."></textarea><br><button class="hint-btn" onclick="toggleHint(this)">💡 Show hint</button><div class="hint-box">Hint: Look at page 7. He invented a machine that changed the beeps to …</div></div>
+<div class="q-block short-answer"><div class="q-text"><span class="q-num">2.</span>How did the movie machine make things look like they were moving?</div><textarea placeholder="Type your answer here..."></textarea><br><button class="hint-btn" onclick="toggleHint(this)">💡 Show hint</button><div class="hint-box">Hint: Look at page 13. It showed the pictures quickly, one after the …</div></div>
+<div class="q-block short-answer"><div class="q-text"><span class="q-num">3.</span>If you were an inventor, what would you invent? Why?</div><textarea placeholder="My answer is..."></textarea></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 4: PRACTICE
+  A: Word ↔ Meaning matching (built by JS from matchData)
+  B: Drag-and-drop fill in blanks (5 sentences, word bank)
+  C: Multiple choice "choose the correct word" (2–3 questions)
+  D: Chinese → English matching (built by JS from cnEnData)
+  E: English → Chinese matching (same data, reversed)
+  F: Sentence completion (type the answer, click Check)
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="3">
+  <div class="section-title"><div class="num">4</div><h2>Practice</h2></div>
+  <div class="section-sub">Practice the words in different ways!</div>
+
+  <h3 style="color:var(--blue);">A · Match Words and Meanings</h3>
+  <div class="practice-grid" id="matchGrid"></div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">B · Fill in the Blanks</h3>
+  <div class="card">
+    
+
+    <p>1. Thomas Edison was an <span class="dz" data-answer="inventor" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span>.</p>
+<p>2. The telegraph sent a <span class="dz" data-answer="message" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span> in long and short beeps.</p>
+<p>3. People could <span class="dz" data-answer="record" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span> sound with the phonograph.</p>
+<p>4. After many tries, he made a <span class="dz" data-answer="safe" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span> electric light.</p>
+<p>5. He invented <span class="dz" data-answer="batteries" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span> that ran cars.</p>
+
+    <div class="word-bank" id="wordBank">
+      
+
+      <div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="safe">safe</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="message">message</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="batteries">batteries</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="inventor">inventor</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="record">record</div>
+
+    </div>
+    <div style="margin-top:14px;"><button class="check-btn" onclick="checkFillBlanks()">Check Answers</button><button class="reset-btn" onclick="resetFillBlanks()">Reset</button></div>
+    <div class="feedback" id="fillFeedback"></div>
+  </div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">C · Choose the Correct Word</h3>
+  <div class="q-block"><div class="q-text"><span class="q-num">1.</span>Thomas ___ the phonograph.</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">invent</button><button class="opt-btn" onclick="checkTF(this,true)">invented</button><button class="opt-btn" onclick="checkTF(this,false)">inventor</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">2.</span>His ___ light did not cost much to make.</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,true)">electric</button><button class="opt-btn" onclick="checkTF(this,false)">message</button><button class="opt-btn" onclick="checkTF(this,false)">telegraph</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">3.</span>A ___ can record and play back sound.</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">telegraph</button><button class="opt-btn" onclick="checkTF(this,true)">phonograph</button><button class="opt-btn" onclick="checkTF(this,false)">battery</button></div><div class="feedback"></div></div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">D · Chinese → English 中译英</h3>
+  <div class="practice-grid" id="cnToEnGrid"></div>
+  <h3 style="color:var(--blue);margin-top:28px;">E · English → Chinese 英译中</h3>
+  <div class="practice-grid" id="enToCnGrid"></div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">F · Sentence Completion</h3>
+  
+
+  <div class="q-block"><div class="q-text">1. The ______ was a machine that sent a message.</div><input type="text" class="blank-input" id="sc1" placeholder="t________"><button class="check-btn" style="padding:8px 18px;font-size:0.85rem;" onclick="checkSC('sc1','telegraph')">Check</button></div>
+<div class="q-block"><div class="q-text">2. A ______ uses energy to help people do work.</div><input type="text" class="blank-input" id="sc2" placeholder="m______"><button class="check-btn" style="padding:8px 18px;font-size:0.85rem;" onclick="checkSC('sc2','machine')">Check</button></div>
+<div class="q-block"><div class="q-text">3. Thomas invented an ______ light.</div><input type="text" class="blank-input" id="sc3" placeholder="e_______"><button class="check-btn" style="padding:8px 18px;font-size:0.85rem;" onclick="checkSC('sc3','electric')">Check</button></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 5: SPEAKING
+  3 levels: simple → sentence → open-ended
+  3 questions per level
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="4">
+  <div class="section-title"><div class="num">5</div><h2>Speaking</h2></div>
+  <div class="section-sub">Practice speaking out loud! 大声说出来！</div>
+
+  <div class="speak-level"><h3>🟢 Level 1 — Simple Answers</h3>
+    
+    <div class="speak-q"><span class="mic">🎤</span>Was Thomas Edison an inventor?</div>
+<div class="speak-q"><span class="mic">🎤</span>Did Thomas go to school much?</div>
+<div class="speak-q"><span class="mic">🎤</span>Did people think the phonograph was real?</div>
+  </div>
+  <div class="speak-level"><h3>🟡 Level 2 — Short Sentence Answers</h3>
+    <div class="speak-q"><span class="mic">🎤</span>What did the telegraph do?</div>
+<div class="speak-q"><span class="mic">🎤</span>What did Thomas invent to help him with the beeps?</div>
+<div class="speak-q"><span class="mic">🎤</span>Why was Edison’s electric light important?</div>
+  </div>
+  <div class="speak-level"><h3>🔵 Level 3 — Open-Ended Questions</h3>
+    <div class="speak-q"><span class="mic">🎤</span>Which of Edison’s inventions do you use today? How do you use it?</div>
+<div class="speak-q"><span class="mic">🎤</span>Thomas tried many times and did not quit. Tell about a time you kept trying.</div>
+<div class="speak-q"><span class="mic">🎤</span>What would your day be like without electric lights?</div>
+  </div>
+
+  
+  <div class="card"><strong>Useful phrases:</strong> <em>Thomas invented ___. | He invented a machine that ___. | People could ___ with this machine. | He tried many times. He did not quit.</em></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 6: WRITING
+  A: 2 sentence scrambles (words shuffled, click to rearrange)
+  B: 3 guided writing frames (fill-in-the-blank sentence starters)
+  C: Free paragraph (tracks which vocab words are used)
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="5">
+  <div class="section-title"><div class="num">6</div><h2>Writing</h2></div>
+  <div class="section-sub">Build from words to sentences to a paragraph!</div>
+
+  <h3 style="color:var(--blue);">A · Sentence Building — Unscramble</h3>
+  <div class="card">
+    
+    <p><strong>1.</strong> Tap the word groups to build the sentence.</p>
+    <div class="scramble-words" id="scramble1"></div>
+    <div class="answer-line" id="answer1"></div>
+    <button class="check-btn" onclick="checkScramble(1,'People could record and play back sound with this machine')">Check</button>
+    <button class="reset-btn" onclick="resetScramble(1)">Reset</button>
+    <div class="feedback" id="scrambleFeedback1"></div>
+  </div>
+  <div class="card">
+    <p><strong>2.</strong> Tap the word groups to build the sentence.</p>
+    <div class="scramble-words" id="scramble2"></div>
+    <div class="answer-line" id="answer2"></div>
+    <button class="check-btn" onclick="checkScramble(2,'He invented batteries that ran cars and other machines')">Check</button>
+    <button class="reset-btn" onclick="resetScramble(2)">Reset</button>
+    <div class="feedback" id="scrambleFeedback2"></div>
+  </div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">B · Guided Writing — Sentence Frames</h3>
+  
+  <div class="frame">Thomas Edison invented the <input type="text" placeholder="invention">.</div>
+<div class="frame">The <input type="text" placeholder="machine"> was a machine that <input type="text" placeholder="what it did">.</div>
+<div class="frame">If I were an inventor, I would invent a <input type="text" placeholder="thing"> because <input type="text" placeholder="reason">.</div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">C · Short Paragraph Writing</h3>
+  
+  <p>Write 3-4 sentences about the story. Use at least <strong>three</strong> vocabulary words: <em>inventor, invent, machine, telegraph, message, phonograph, record, electric, safe, batteries</em>.</p>
+  <textarea class="paragraph" id="paragraphBox" placeholder="I read a story about..." oninput="updateWordCount()"></textarea>
+  <div class="word-counter" id="wordCounter">0 words</div>
+  <div class="vocab-tracker" id="vocabTracker">
+    
+    <span class="track-chip" data-word="inventor">inventor</span>
+<span class="track-chip" data-word="invent">invent</span>
+<span class="track-chip" data-word="machine">machine</span>
+<span class="track-chip" data-word="telegraph">telegraph</span>
+<span class="track-chip" data-word="message">message</span>
+<span class="track-chip" data-word="phonograph">phonograph</span>
+<span class="track-chip" data-word="record">record</span>
+<span class="track-chip" data-word="electric">electric</span>
+<span class="track-chip" data-word="safe">safe</span>
+<span class="track-chip" data-word="batteries">batteries</span>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 7: REVIEW
+  4 review cards: vocabulary list · sentence patterns · key grammar · things to remember
+  + closing congratulations card
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="6">
+  <div class="section-title"><div class="num">7</div><h2>Review</h2></div>
+  <div class="section-sub">Great job! Here's everything you learned today.</div>
+  <div class="review-grid">
+    <div class="review-card card"><h3>📝 Today's Vocabulary</h3>
+      
+      <div class="star-word">inventor ⭐</div><div class="star-word">invent ⭐</div><div class="star-word">machine ⭐</div><div class="star-word">telegraph</div><div class="star-word">message</div><div class="star-word">phonograph</div><div class="star-word">record</div><div class="star-word">electric</div><div class="star-word">safe</div><div class="star-word">batteries</div>
+    </div>
+    <div class="review-card card"><h3>🧩 Sentence Patterns</h3>
+      
+      <div class="pattern-line">Thomas invented ___.</div><div class="pattern-line">He invented a machine that ___.</div><div class="pattern-line">People could ___ and ___ with this machine.</div>
+    </div>
+    <div class="review-card card"><h3>📐 Key Grammar</h3>
+      
+      <div class="pattern-line">Past tense with -ed: invent → <em>invented</em>, record → <em>recorded</em>: <em>He invented the phonograph.</em></div><div class="pattern-line">Past tense negative: did not + verb: <em>Thomas did not hear well. He did not quit.</em></div><div class="pattern-line">“that” tells more about a thing: <em>He invented batteries that ran cars and other machines.</em></div>
+    </div>
+    <div class="review-card card"><h3>💭 Things to Remember</h3>
+      
+      <div class="pattern-line">Thomas Edison (1847–1931) was an inventor. He invented over one thousand things.</div><div class="pattern-line">His big inventions include the telegraph machine, the phonograph, the electric light, movies, and batteries.</div><div class="pattern-line">Thomas tried many times and did not quit — that is how he made a safe electric light.</div>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;margin-top:20px;">
+    
+    <h2 style="color:var(--teal-dark);margin:0;">🎉 Great work finishing Edison’s Inventions!</h2>
+    <p style="margin:8px 0 0;">You learned 10 new words and practiced reading, speaking, and writing. 做得好！</p>
+  </div>
+</section>
+
+<div class="footer-nav">
+  <button class="nav-btn secondary" id="prevBtn" onclick="changeSection(-1)">← Back</button>
+  <button class="nav-btn" id="nextBtn" onclick="changeSection(1)">Next →</button>
+</div>
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════════ */
+const sections=document.querySelectorAll('.section'),steps=document.querySelectorAll('.progress-step');let current=0;
+function showSection(i){sections.forEach((s,idx)=>s.classList.toggle('active',idx===i));steps.forEach((s,idx)=>s.classList.toggle('active',idx===i));document.getElementById('prevBtn').disabled=(i===0);document.getElementById('nextBtn').textContent=(i===sections.length-1)?'Finish ✓':'Next →';current=i;window.scrollTo({top:0,behavior:'smooth'});}
+function changeSection(dir){let n=current+dir;if(n<0)n=0;if(n>sections.length-1)return;showSection(n);}
+steps.forEach((s,idx)=>s.addEventListener('click',()=>showSection(idx)));showSection(0);
+
+/* ═══════════════════════════════════════════════════════════════
+   VOCAB CARDS
+═══════════════════════════════════════════════════════════════ */
+function toggleVocab(el){el.parentElement.classList.toggle('open');}
+
+/* ═══════════════════════════════════════════════════════════════
+   TRUE/FALSE & MULTIPLE CHOICE
+═══════════════════════════════════════════════════════════════ */
+function checkTF(btn,isCorrect){const g=btn.parentElement,fb=g.parentElement.querySelector('.feedback');if(g.classList.contains('answered'))return;g.classList.add('answered');Array.from(g.children).forEach(b=>b.classList.add('disabled'));if(isCorrect){btn.classList.add('correct');fb.textContent='✓ Correct!';fb.className='feedback correct-text';}else{btn.classList.add('wrong');fb.textContent='✗ Not quite!';fb.className='feedback wrong-text';Array.from(g.children).forEach(b=>{if(b!==btn&&b.getAttribute('onclick').includes('true'))b.classList.add('correct');});}}
+
+/* ═══════════════════════════════════════════════════════════════
+   HINTS
+═══════════════════════════════════════════════════════════════ */
+function toggleHint(btn){const box=btn.nextElementSibling;box.classList.toggle('show');btn.textContent=box.classList.contains('show')?'🙈 Hide hint':'💡 Show hint';}
+
+/* ═══════════════════════════════════════════════════════════════
+   MATCH: WORD ↔ MEANING  (Section 4A)
+═══════════════════════════════════════════════════════════════ */
+const matchData=[
+    {word:"inventor", meaning:"a person who makes something new"},
+  {word:"invent", meaning:"to make something new for the first time"},
+  {word:"machine", meaning:"a thing that uses energy to do work"},
+  {word:"telegraph", meaning:"a machine that sends messages with beeps"},
+  {word:"message", meaning:"words or news you send to someone"},
+  {word:"phonograph", meaning:"an old record player"},
+  {word:"record", meaning:"to save sound to play again"},
+  {word:"electric", meaning:"works by using electricity"},
+  {word:"safe", meaning:"not dangerous"},
+  {word:"batteries", meaning:"objects that give power to things"},
+];
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildMatch(){const grid=document.getElementById('matchGrid');const words=matchData.map(d=>d.word);const meanings=shuffle(matchData.map(d=>d.meaning));let html='<div>';words.forEach(w=>html+=`<div class="match-item" data-type="word" data-val="${w}" onclick="selectMatch(this)">${w}</div>`);html+='</div><div>';meanings.forEach(m=>html+=`<div class="match-item" data-type="meaning" data-val="${m}" onclick="selectMatch(this)">${m}</div>`);html+='</div>';grid.innerHTML=html;}
+let selectedWord=null;
+function selectMatch(el){if(el.classList.contains('matched'))return;if(el.dataset.type==='word'){if(selectedWord)selectedWord.classList.remove('selected');selectedWord=el;el.classList.add('selected');}else{if(!selectedWord)return;const correct=matchData.find(d=>d.word===selectedWord.dataset.val).meaning;if(correct===el.dataset.val){selectedWord.classList.remove('selected');selectedWord.classList.add('matched');el.classList.add('matched');selectedWord=null;}else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);}}}
+buildMatch();
+
+/* ═══════════════════════════════════════════════════════════════
+   CHINESE ↔ ENGLISH MATCHING (Sections 4D & 4E)
+═══════════════════════════════════════════════════════════════ */
+const cnEnData=[
+    {en:"inventor", cn:"发明家"},
+  {en:"invent", cn:"发明"},
+  {en:"machine", cn:"机器"},
+  {en:"telegraph", cn:"电报；电报机"},
+  {en:"message", cn:"信息；消息"},
+  {en:"phonograph", cn:"留声机"},
+  {en:"record", cn:"录制；录音"},
+  {en:"electric", cn:"电的；用电的"},
+  {en:"safe", cn:"安全的"},
+  {en:"batteries", cn:"电池"},
+];
+function buildCnEn(containerId,leftKey,rightKey){const grid=document.getElementById(containerId);const lefts=cnEnData.map(d=>d[leftKey]);const rights=shuffle(cnEnData.map(d=>d[rightKey]));let html='<div>';lefts.forEach(l=>html+=`<div class="match-item" data-type="left" data-val="${l}" onclick="selectCnEn(this,'${containerId}')">${l}</div>`);html+='</div><div>';rights.forEach(r=>html+=`<div class="match-item" data-type="right" data-val="${r}" onclick="selectCnEn(this,'${containerId}')">${r}</div>`);html+='</div>';grid.innerHTML=html;}
+const cnEnSelected={};
+function selectCnEn(el,containerId){if(el.classList.contains('matched'))return;const isLeft=containerId==='cnToEnGrid';const dk=isLeft?'cn':'en';const ok=isLeft?'en':'cn';if(el.dataset.type==='left'){if(cnEnSelected[containerId])cnEnSelected[containerId].classList.remove('selected');cnEnSelected[containerId]=el;el.classList.add('selected');}else{const sel=cnEnSelected[containerId];if(!sel)return;const pair=cnEnData.find(d=>d[dk]===sel.dataset.val);if(pair&&pair[ok]===el.dataset.val){sel.classList.remove('selected');sel.classList.add('matched');el.classList.add('matched');cnEnSelected[containerId]=null;}else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);}}}
+buildCnEn('cnToEnGrid','cn','en');buildCnEn('enToCnGrid','en','cn');
+
+/* ═══════════════════════════════════════════════════════════════
+   SENTENCE COMPLETION (Section 4F)
+═══════════════════════════════════════════════════════════════ */
+function checkSC(id,answer){const input=document.getElementById(id);if(input.value.trim().toLowerCase()===answer.toLowerCase()){input.classList.remove('wrong');input.classList.add('correct');}else{input.classList.remove('correct');input.classList.add('wrong');}}
+
+/* ═══════════════════════════════════════════════════════════════
+   DRAG-AND-DROP FILL IN BLANK (Section 4B)
+═══════════════════════════════════════════════════════════════ */
+let fillSelected=null;
+function dragWord(ev){ev.dataTransfer.setData('text/plain',ev.target.dataset.word);ev.dataTransfer.setData('chipid',Array.from(document.querySelectorAll('.word-chip')).indexOf(ev.target));}
+function dropWord(ev,zone){ev.preventDefault();if(zone.classList.contains('filled'))return;const word=ev.dataTransfer.getData('text/plain');const chipIdx=ev.dataTransfer.getData('chipid');placeWordInZone(zone,word,document.querySelectorAll('.word-chip')[chipIdx]);}
+function selectFillWord(chip){if(chip.classList.contains('used'))return;if(fillSelected)fillSelected.classList.remove('selected');fillSelected=chip;chip.classList.add('selected');}
+function clickFillBlank(zone){if(zone.classList.contains('filled')||!fillSelected)return;placeWordInZone(zone,fillSelected.dataset.word,fillSelected);fillSelected.classList.remove('selected');fillSelected=null;}
+function placeWordInZone(zone,word,chip){zone.textContent=word;zone.classList.add('filled');if(chip)chip.classList.add('used');}
+function checkFillBlanks(){const zones=document.querySelectorAll('.dz');let correct=0;zones.forEach(z=>{if(z.textContent.trim().toLowerCase()===z.dataset.answer.toLowerCase()){z.style.background='#cdeede';z.style.borderColor='#3eb489';correct++;}else if(z.textContent.trim()!==''){z.style.background='#fbe0db';z.style.borderColor='#e8895c';}});const fb=document.getElementById('fillFeedback');fb.textContent=`You got ${correct} / ${zones.length} correct!`;fb.className=correct===zones.length?'feedback correct-text':'feedback wrong-text';}
+function resetFillBlanks(){document.querySelectorAll('.dz').forEach(z=>{z.textContent='';z.classList.remove('filled');z.style.background='';z.style.borderColor='';});document.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('used','selected'));document.getElementById('fillFeedback').textContent='';fillSelected=null;}
+
+/* ═══════════════════════════════════════════════════════════════
+   SENTENCE SCRAMBLE (Section 6A)
+   Each entry is an array of word/phrase chunks (will be shuffled).
+═══════════════════════════════════════════════════════════════ */
+const scrambleData={
+    1: ["People could", "record and play back", "sound", "with this machine"],
+  2: ["He invented", "batteries", "that ran cars", "and other machines"]
+};
+function buildScramble(num){const container=document.getElementById('scramble'+num);const orig=scrambleData[num].join('|');let words=shuffle([...scrambleData[num]]);while(words.join('|')===orig)words=shuffle([...words]);container.innerHTML='';words.forEach(w=>{const chip=document.createElement('div');chip.className='scramble-chip';chip.textContent=w;chip.onclick=()=>moveChip(chip,num);container.appendChild(chip);});}
+function moveChip(chip,num){const al=document.getElementById('answer'+num);if(chip.parentElement.id==='scramble'+num)al.appendChild(chip);else document.getElementById('scramble'+num).appendChild(chip);}
+function checkScramble(num,correct){const al=document.getElementById('answer'+num);const built=Array.from(al.children).map(c=>c.textContent).join(' ');const fb=document.getElementById('scrambleFeedback'+num);if(built.toLowerCase()===correct.toLowerCase()){fb.textContent='✓ Correct! '+correct+'.';fb.className='feedback correct-text';}else{fb.textContent='✗ Not quite. Try rearranging!';fb.className='feedback wrong-text';}}
+function resetScramble(num){buildScramble(num);document.getElementById('answer'+num).innerHTML='';document.getElementById('scrambleFeedback'+num).textContent='';}
+buildScramble(1);buildScramble(2);
+
+/* ═══════════════════════════════════════════════════════════════
+   WORD COUNT + VOCAB TRACKER (Section 6C)
+═══════════════════════════════════════════════════════════════ */
+function updateWordCount(){const text=document.getElementById('paragraphBox').value;const words=text.trim().split(/\s+/).filter(Boolean);document.getElementById('wordCounter').textContent=words.length+' words';const lower=text.toLowerCase();document.querySelectorAll('.track-chip').forEach(chip=>chip.classList.toggle('used',lower.includes(chip.dataset.word.toLowerCase())));}
+</script>
+<!-- ===== STORY AUDIO (browser text-to-speech) ===== -->
+<style>
+  .audio-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;margin-bottom:16px;}
+  .audio-bar .audio-title{font-weight:800;color:var(--teal-dark);margin-right:auto;}
+  .audio-btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:999px;padding:8px 18px;font-size:0.9rem;background:linear-gradient(120deg,var(--teal),var(--teal-light));color:#fff;box-shadow:0 3px 10px rgba(31,122,114,0.3);}
+  .audio-btn.stop{background:linear-gradient(120deg,#e8895c,#ffb347);}
+  .audio-btn.speed{background:#fff;color:var(--teal-dark);border:2px solid var(--teal-light);box-shadow:none;}
+  .page-audio{float:right;border:none;background:#eaf4f2;border-radius:999px;width:38px;height:38px;font-size:1.15rem;cursor:pointer;margin-left:10px;}
+  .page-audio:hover{background:var(--teal-light);}
+  .story-card.reading{outline:3px solid var(--accent);background:#fffaf0;}
+</style>
+<script>
+(function(){
+  if(!('speechSynthesis' in window)||!document.querySelector('.story-card'))return;
+  var synth=window.speechSynthesis,slow=false,queue=[],playing=false,voice=null;
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.story-card'));
+  function pickVoice(){
+    var vs=synth.getVoices().filter(function(v){return /^en[-_]/i.test(v.lang);});
+    var pref=['Samantha','Google US English','Ava','Allison','Karen','Serena','Moira','Aria','Jenny'];
+    for(var i=0;i<pref.length;i++){var f=vs.find(function(v){return v.name.indexOf(pref[i])>-1;});if(f){voice=f;return;}}
+    voice=vs.find(function(v){return /en[-_]US/i.test(v.lang);})||vs[0]||null;
+  }
+  pickVoice();if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=pickVoice;
+  function textOf(card){
+    var t=card.querySelector('.story-text').cloneNode(true);
+    Array.prototype.forEach.call(t.querySelectorAll('.story-page-num,.page-audio'),function(n){n.remove();});
+    Array.prototype.forEach.call(t.querySelectorAll('br'),function(b){b.replaceWith(' ');});
+    return t.textContent.replace(/\s+/g,' ').trim();
+  }
+  function clearHL(){cards.forEach(function(c){c.classList.remove('reading');});}
+  function stopAll(){queue=[];playing=false;synth.cancel();clearHL();var p=document.getElementById('playAllBtn');if(p)p.textContent='▶ Play all pages';}
+  function speak(card,done){
+    var u=new SpeechSynthesisUtterance(textOf(card));
+    u.lang='en-US';u.rate=slow?0.6:0.85;u.pitch=1.05;if(voice)u.voice=voice;
+    clearHL();card.classList.add('reading');
+    u.onend=function(){card.classList.remove('reading');if(done)done();};
+    u.onerror=function(){card.classList.remove('reading');if(done)done();};
+    synth.speak(u);
+  }
+  function playOne(card){stopAll();setTimeout(function(){speak(card);},80);}
+  function next(){
+    if(!playing||!queue.length){stopAll();return;}
+    var c=queue.shift();c.scrollIntoView({behavior:'smooth',block:'center'});
+    speak(c,function(){if(playing)setTimeout(next,350);});
+  }
+  function playAll(){stopAll();playing=true;queue=cards.slice();document.getElementById('playAllBtn').textContent='⏸ Playing…';setTimeout(next,80);}
+  cards.forEach(function(card){
+    var b=document.createElement('button');b.className='page-audio';b.type='button';b.title='Listen to this page';b.textContent='🔊';
+    b.onclick=function(){playOne(card);};
+    var st=card.querySelector('.story-text');st.insertBefore(b,st.firstChild);
+  });
+  var sec=cards[0].closest('.section'),sub=sec.querySelector('.section-sub');
+  var bar=document.createElement('div');bar.className='audio-bar';
+  bar.innerHTML='<span class="audio-title">🎧 Listen to the story 听故事</span>'+
+    '<button type="button" class="audio-btn" id="playAllBtn">▶ Play all pages</button>'+
+    '<button type="button" class="audio-btn stop" id="stopBtn">■ Stop</button>'+
+    '<button type="button" class="audio-btn speed" id="speedBtn">🐢 Slow: OFF</button>';
+  sub.parentNode.insertBefore(bar,sub.nextSibling);
+  document.getElementById('playAllBtn').onclick=playAll;
+  document.getElementById('stopBtn').onclick=stopAll;
+  document.getElementById('speedBtn').onclick=function(){slow=!slow;this.textContent='🐢 Slow: '+(slow?'ON':'OFF');};
+  if(typeof window.showSection==='function'){var orig=window.showSection;window.showSection=function(i){stopAll();return orig(i);};}
+  window.addEventListener('pagehide',stopAll);
+})();
+</script>
+<!-- ===== END STORY AUDIO ===== -->
+</body>
+</html>

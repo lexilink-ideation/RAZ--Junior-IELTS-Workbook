@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Amazing Octopus — RAZ Vocabulary Workbook</title>
+
+
+<style>
+  :root{
+    --teal-dark:#0f3d3e;--teal:#1f7a72;--teal-light:#5fb3a8;--blue:#2f6f9e;
+    --sand:#fbf6ec;--card:#ffffff;--accent:#ffb347;--accent2:#e8895c;
+    --text:#1c2b2d;--muted:#5b7674;--radius:18px;--shadow:0 6px 20px rgba(15,61,62,0.10);
+  }
+  *{box-sizing:border-box;}html,body{margin:0;padding:0;}
+  body{font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;background:linear-gradient(160deg,var(--sand) 0%,#eef6f4 60%,#e6f3ef 100%);color:var(--text);line-height:1.6;padding-bottom:60px;}
+  header{background:linear-gradient(120deg,var(--teal-dark),var(--teal) 70%,var(--teal-light));color:#fff;padding:28px 20px 22px;border-radius:0 0 32px 32px;box-shadow:var(--shadow);text-align:center;}
+  .studio-name{font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;opacity:0.85;font-weight:700;}
+  header h1{margin:6px 0 4px;font-size:2.1rem;font-weight:800;}
+  header .subtitle{font-size:0.95rem;opacity:0.92;font-weight:500;}
+  .header-meta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .meta-pill{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);border-radius:999px;padding:6px 16px;font-size:0.85rem;font-weight:600;}
+  .meta-pill.level{background:var(--accent);color:#3a2400;border:none;}
+  .progress-wrap{max-width:880px;margin:18px auto 0;padding:0 16px;}
+  .progress-track{display:flex;background:var(--card);border-radius:999px;box-shadow:var(--shadow);padding:6px;gap:4px;overflow-x:auto;}
+  .progress-step{flex:1;min-width:74px;text-align:center;font-size:0.72rem;font-weight:700;color:var(--muted);padding:8px 4px;border-radius:999px;cursor:pointer;transition:all 0.25s ease;white-space:nowrap;}
+  .progress-step.active{background:linear-gradient(120deg,var(--teal),var(--teal-light));color:#fff;box-shadow:0 3px 10px rgba(31,122,114,0.35);}
+  .progress-step .check{display:inline-block;margin-left:4px;color:var(--accent2);font-weight:900;}
+  .progress-step.active .check{color:#fff;}
+  main{max-width:880px;margin:24px auto;padding:0 16px;}
+  .section{display:none;animation:fadeIn 0.4s ease;}
+  .section.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .section-title .num{background:var(--teal);color:#fff;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;box-shadow:var(--shadow);flex-shrink:0;}
+  .section-title h2{margin:0;font-size:1.5rem;color:var(--teal-dark);font-weight:800;}
+  .section-sub{color:var(--muted);font-size:0.92rem;margin:-12px 0 18px 50px;}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px;}
+  .vocab-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;border:2px solid transparent;transition:border-color 0.25s ease,transform 0.15s ease;}
+  .vocab-card:hover{transform:translateY(-2px);border-color:var(--teal-light);}
+  .vocab-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;gap:12px;}
+  .vocab-head-left{display:flex;align-items:center;gap:14px;}
+  .vocab-emoji{font-size:1.8rem;}
+  .vocab-word{font-size:1.25rem;font-weight:800;color:var(--teal-dark);}
+  .vocab-pos{font-size:0.8rem;color:var(--muted);font-weight:600;margin-left:6px;}
+  .vocab-cn{font-size:1.05rem;color:var(--blue);font-weight:700;background:#eaf4f2;padding:4px 12px;border-radius:999px;}
+  .vocab-arrow{font-size:1.2rem;color:var(--teal);transition:transform 0.3s ease;}
+  .vocab-card.open .vocab-arrow{transform:rotate(180deg);}
+  .vocab-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;padding:0 20px;background:#f6fbfa;}
+  .vocab-card.open .vocab-body{max-height:300px;padding:14px 20px 18px;}
+  .vocab-body .label{font-weight:800;color:var(--teal);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px;margin-top:8px;}
+  .vocab-body .label:first-child{margin-top:0;}
+  .vocab-example{font-style:italic;color:var(--text);background:#fff;border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px;margin-top:4px;}
+  .story-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden;margin-bottom:16px;}
+  .story-img-wrap{width:100%;background:#e6f3ef;display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px;font-size:0.85rem;color:var(--muted);text-align:center;}
+  .story-text{padding:18px 22px;font-size:1.15rem;}
+  .story-page-num{font-weight:800;color:var(--teal-light);font-size:0.8rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+  .story-text mark{background:var(--accent);color:var(--teal-dark);border-radius:6px;padding:0 4px;font-weight:800;}
+  .q-block{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px;margin-bottom:14px;}
+  .q-num{font-weight:800;color:var(--blue);margin-right:6px;}
+  .q-text{font-weight:700;margin-bottom:10px;}
+  .tf-options,.mc-options{display:flex;flex-wrap:wrap;gap:10px;}
+  .opt-btn{border:2px solid var(--teal-light);background:#fff;color:var(--teal-dark);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;transition:all 0.2s ease;font-size:0.95rem;}
+  .opt-btn:hover{background:#eaf4f2;}
+  .opt-btn.correct{background:#cdeede;border-color:#3eb489;color:#0f3d3e;}
+  .opt-btn.wrong{background:#fbe0db;border-color:#e8895c;color:#7a2e1c;}
+  .opt-btn.disabled{pointer-events:none;opacity:0.85;}
+  .feedback{margin-top:8px;font-weight:700;font-size:0.92rem;min-height:20px;}
+  .feedback.correct-text{color:#1f7a4f;}
+  .feedback.wrong-text{color:#c0492f;}
+  .short-answer textarea{width:100%;border:2px solid var(--teal-light);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:1rem;resize:vertical;min-height:60px;}
+  .hint-btn{margin-top:8px;background:none;border:none;color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;font-size:0.88rem;padding:0;}
+  .hint-box{margin-top:6px;background:#eaf4f2;border-radius:10px;padding:8px 12px;font-size:0.9rem;color:var(--teal-dark);display:none;}
+  .hint-box.show{display:block;}
+  .practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:560px){.practice-grid{grid-template-columns:1fr;}}
+  .match-item{background:#fff;border:2px solid var(--teal-light);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:700;text-align:center;transition:all 0.2s;}
+  .match-item.selected{background:var(--teal-light);color:#fff;}
+  .match-item.matched{background:#cdeede;border-color:#3eb489;color:#0f3d3e;pointer-events:none;}
+  .match-item.shake{animation:shake 0.4s;border-color:#e8895c;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .blank-input{border:none;border-bottom:3px dotted var(--teal);background:#eaf4f2;font-weight:800;font-size:1rem;text-align:center;width:130px;padding:4px 6px;border-radius:6px;font-family:inherit;}
+  .blank-input.correct{background:#cdeede;border-bottom-color:#3eb489;}
+  .blank-input.wrong{background:#fbe0db;border-bottom-color:#e8895c;}
+  .word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .word-chip{background:var(--teal);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;cursor:grab;user-select:none;font-size:0.92rem;}
+  .word-chip.used{opacity:0.35;cursor:default;}
+  .dz{border:2px dashed var(--teal-light);border-radius:10px;padding:4px 10px;min-width:110px;display:inline-block;text-align:center;min-height:32px;vertical-align:middle;font-weight:800;color:var(--teal-dark);background:#f6fbfa;}
+  .dz.filled{background:#cdeede;border-style:solid;border-color:#3eb489;}
+  .check-btn,.reset-btn,.nav-btn{background:linear-gradient(120deg,var(--teal),var(--teal-light));color:#fff;border:none;border-radius:999px;padding:10px 26px;font-weight:800;font-size:0.95rem;cursor:pointer;box-shadow:0 4px 12px rgba(31,122,114,0.3);transition:transform 0.15s ease;}
+  .check-btn:hover,.reset-btn:hover,.nav-btn:hover{transform:translateY(-2px);}
+  .reset-btn{background:linear-gradient(120deg,#c0c8c6,#9bb0ad);box-shadow:none;}
+  .speak-level{margin-bottom:18px;}
+  .speak-level h3{color:var(--blue);font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .speak-q{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 18px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+  .speak-q .mic{font-size:1.3rem;}
+  .scramble-words{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .scramble-chip{background:#fff;border:2px solid var(--teal);color:var(--teal-dark);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;}
+  .answer-line{min-height:46px;border:2px dashed var(--teal-light);border-radius:10px;background:#f6fbfa;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;}
+  .answer-line .scramble-chip{cursor:pointer;border-color:#3eb489;background:#cdeede;}
+  .frame{background:#f6fbfa;border-radius:12px;padding:14px;margin:10px 0;}
+  .frame input[type=text]{border:none;border-bottom:2px solid var(--teal);background:transparent;font-weight:700;font-family:inherit;font-size:1rem;padding:2px 6px;width:140px;}
+  textarea.paragraph{width:100%;min-height:120px;border:2px solid var(--teal-light);border-radius:12px;padding:12px;font-family:inherit;font-size:1rem;resize:vertical;}
+  .word-counter{font-size:0.85rem;color:var(--muted);margin-top:6px;}
+  .vocab-tracker{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .track-chip{border:2px solid var(--teal-light);border-radius:999px;padding:5px 14px;font-size:0.85rem;font-weight:700;color:var(--muted);}
+  .track-chip.used{background:var(--accent);border-color:var(--accent);color:#3a2400;}
+  .review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media(max-width:560px){.review-grid{grid-template-columns:1fr;}}
+  .review-card h3{margin:0 0 8px;color:var(--teal-dark);font-size:1.05rem;display:flex;align-items:center;gap:8px;}
+  .star-word{display:inline-block;background:var(--accent);color:#3a2400;border-radius:8px;padding:4px 10px;font-weight:800;margin:4px 4px 0 0;}
+  .pattern-line{background:#eaf4f2;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:600;}
+  .footer-nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px;}
+  .nav-btn.secondary{background:#fff;color:var(--teal-dark);border:2px solid var(--teal-light);box-shadow:none;}
+  .nav-btn:disabled{opacity:0.4;pointer-events:none;}
+  ::selection{background:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="studio-name">Lexilink Ideation IELTS Studio</div>
+  
+  <h1>🐙 The Amazing Octopus</h1>
+  <div class="subtitle">RAZ Vocabulary Workbook · For ESL Learners · Vocabulary Through Reading</div>
+  <div class="header-meta">
+    
+    <div class="meta-pill level">Level J (RAZ)</div>
+    <div class="meta-pill">Reader: The Amazing Octopus</div>
+    <div class="meta-pill">Interactive Exercises</div>
+    <div class="meta-pill">Story-Based Learning</div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track">
+    <div class="progress-step active" data-section="0">1 Vocabulary <span class="check">✓</span></div>
+    <div class="progress-step" data-section="1">2 Story <span class="check">✓</span></div>
+    <div class="progress-step" data-section="2">3 Comprehension <span class="check">✓</span></div>
+    <div class="progress-step" data-section="3">4 Practice <span class="check">✓</span></div>
+    <div class="progress-step" data-section="4">5 Speaking <span class="check">✓</span></div>
+    <div class="progress-step" data-section="5">6 Writing <span class="check">✓</span></div>
+    <div class="progress-step" data-section="6">7 Review <span class="check">✓</span></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 1: VOCABULARY
+  Add one .vocab-card per word (aim for 8–10 words).
+  Each card: emoji · word · (pos) · Chinese · simple meaning · example sentence
+═══════════════════════════════════════════════════════════ -->
+<section class="section active" data-section="0">
+  <div class="section-title"><div class="num">1</div><h2>Vocabulary</h2></div>
+  <div class="section-sub">Tap each card to learn the word! 点击单词卡查看意思！</div>
+
+  
+
+  <div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🤩</span><span><span class="vocab-word">amazing</span><span class="vocab-pos">(adj.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">令人惊奇的；了不起的</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>very surprising and wonderful</div><div class="label">Example</div><div class="vocab-example">Octopuses are amazing animals!</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🥚</span><span><span class="vocab-word">hatch</span><span class="vocab-pos">(v.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">孵化；破壳而出</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>to come out of an egg</div><div class="label">Example</div><div class="vocab-example">Mother octopuses watch over their eggs until they hatch.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🌀</span><span><span class="vocab-word">siphon</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">（章鱼的）喷水管</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>a tube near an octopus’s head that shoots out water and ink</div><div class="label">Example</div><div class="vocab-example">Near its head, an octopus has a tube called a siphon.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">⭕</span><span><span class="vocab-word">suckers</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">吸盘</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>round parts on an octopus’s arms that stick to things</div><div class="label">Example</div><div class="vocab-example">The arms of octopuses are covered with suckers.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🐟</span><span><span class="vocab-word">prey</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">猎物</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>animals that are hunted and eaten by other animals</div><div class="label">Example</div><div class="vocab-example">Octopuses drop down on their prey.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">💦</span><span><span class="vocab-word">squirt</span><span class="vocab-pos">(v.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">喷出；喷射</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>to shoot out a liquid in a thin, fast stream</div><div class="label">Example</div><div class="vocab-example">Then, they squirt water out of their siphon.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🦈</span><span><span class="vocab-word">predators</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">捕食者；天敌</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>animals that hunt and eat other animals</div><div class="label">Example</div><div class="vocab-example">Predators of octopuses include whales, seals, and large fish.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🏃</span><span><span class="vocab-word">escape</span><span class="vocab-pos">(v.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">逃跑；逃脱</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>to get away from danger</div><div class="label">Example</div><div class="vocab-example">When predators attack, octopuses have different ways to escape.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🖤</span><span><span class="vocab-word">ink</span><span class="vocab-pos">(n.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">墨汁</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>a dark liquid that an octopus shoots out to hide</div><div class="label">Example</div><div class="vocab-example">Octopuses can also shoot dark ink out of their siphon.</div></div></div>
+<div class="vocab-card"><div class="vocab-head" onclick="toggleVocab(this)"><div class="vocab-head-left"><span class="vocab-emoji">🎨</span><span><span class="vocab-word">blend</span><span class="vocab-pos">(v.)</span></span></div><div style="display:flex;align-items:center;gap:10px;"><span class="vocab-cn">融入；（与周围）混为一体</span><span class="vocab-arrow">▾</span></div></div><div class="vocab-body"><div class="label">Simple meaning</div><div>to become hard to see because you look like the things around you</div><div class="label">Example</div><div class="vocab-example">Octopuses can even blend in with the colors around them.</div></div></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 2: STORY
+  One .story-card per page spread.
+  story-img-wrap: emoji + description of the photo in the book
+  story-text: actual page text with target words wrapped in <mark>
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="1">
+  <div class="section-title"><div class="num">2</div><h2>Story</h2></div>
+  <div class="section-sub">Read the story. Target words are <mark>highlighted</mark>. 多读几次！</div>
+
+  
+
+  <div class="story-card"><div class="story-page"><div class="story-img-wrap">🐙 A colorful octopus that lives in warm water</div><div class="story-text"><div class="story-page-num">Page 4</div>Introduction<br>More than three hundred types of octopuses live in ocean waters around the world.<br>Their interesting looks and incredible skills make octopuses <mark>amazing</mark> creatures of the sea.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🥚 A baby octopus hatches out of its egg</div><div class="story-text"><div class="story-page-num">Page 5</div>How Are Octopuses Born?<br>Mother octopuses watch over their eggs until they <mark>hatch</mark>.<br>It could take two to twelve months or even longer.<br>Octopus mothers die soon after their eggs <mark>hatch</mark>.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🔍 A labeled picture of octopus body parts: eyes, head, arms, siphon, beak, suckers</div><div class="story-text"><div class="story-page-num">Page 6</div>What Are Octopuses Like?<br>Octopuses can be big or small.<br>They have two big eyes, a beak, and a soft, round body.<br>They also have eight long arms—each with its own brain!<br>Octopuses have nine brains in total.<br>Near its head, an octopus has a tube called a <mark>siphon</mark> (SY-fun).<br>An octopus can shoot water, waste, and <mark>ink</mark> out of its <mark>siphon</mark>.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🐠 An octopus uses its sucker to grab a passing fish</div><div class="story-text"><div class="story-page-num">Page 7</div>The arms of octopuses are covered with <mark>suckers</mark>.<br>They help octopuses move around, grab onto rocks, and catch <mark>prey</mark>.<br><mark>Suckers</mark> also let octopuses taste.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🥥 A coconut octopus hides between two shells</div><div class="story-text"><div class="story-page-num">Page 8</div>Octopuses don’t have any bones.<br>They can fit into small spaces.<br>Octopuses are also very smart.<br>They can find their way out of a maze and can even use tools.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🗺️ A world map showing where octopuses live</div><div class="story-text"><div class="story-page-num">Page 9</div>Where Do Octopuses Live?<br>Octopuses usually live in warm water.<br>Some octopuses live in very cold water.<br>Many octopuses like deep ocean waters.<br>Others swim near the ocean’s surface.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🌊 An octopus swimming fast, and another on the ocean floor</div><div class="story-text"><div class="story-page-num">Page 10</div>How Do Octopuses Move?<br>Octopuses can swim fast in an unusual way.<br>First, they take water into their body.<br>Then, they <mark>squirt</mark> water out of their <mark>siphon</mark>.<br>The force pushes octopuses backward.<br>Swimming is hard work for octopuses.<br>It’s easier for them to crawl along the ocean floor.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🐍 An octopus uses its arms to catch and eat a banded sea snake</div><div class="story-text"><div class="story-page-num">Page 11</div>How Do Octopuses Hunt and Stay Safe?<br>Octopuses hunt fish, snakes, and other ocean animals.<br>Octopuses drop down on their <mark>prey</mark>.<br>The <mark>prey</mark> sticks to their <mark>suckers</mark>.<br>Then octopuses pull their food into their beak.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🦭 A seal has just caught an octopus</div><div class="story-text"><div class="story-page-num">Page 12</div><mark>Predators</mark> of octopuses include whales, seals, and large fish.<br>When <mark>predators</mark> attack, octopuses have different ways to <mark>escape</mark>.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🖤 An octopus shoots a cloud of dark ink</div><div class="story-text"><div class="story-page-num">Page 13</div>Octopuses can also shoot dark <mark>ink</mark> out of their <mark>siphon</mark> so <mark>predators</mark> can’t see them.</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🪸 An octopus changes color to hide on the sea floor</div><div class="story-text"><div class="story-page-num">Page 14</div>Octopuses can even <mark>blend</mark> in with the colors around them.<br>Then <mark>predators</mark> can’t see them.<br>Sometimes octopuses get caught.<br>However, if an octopus loses an arm, it can grow a new one!</div></div></div>
+<div class="story-card"><div class="story-page"><div class="story-img-wrap">🐙 The mimic octopus, the tiny star-sucker pygmy octopus, and the dumbo octopus</div><div class="story-text"><div class="story-page-num">Page 15</div>Conclusion<br>Octopuses can do many things.<br>They can swim backward, shoot <mark>ink</mark>, change colors, and even grow new arms.<br>Octopuses are <mark>amazing</mark> animals!</div></div></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 3: COMPREHENSION
+  A: 5 True/False questions
+  B: 5 Multiple Choice (3 options each) — checkTF(btn, isCorrect)
+  C: 3 Short Answer with optional hints
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="2">
+  <div class="section-title"><div class="num">3</div><h2>Reading Comprehension</h2></div>
+  <div class="section-sub">Answer the questions about the story.</div>
+
+  <h3 style="color:var(--blue);">A · True or False 判断对错</h3>
+  
+
+  <div class="q-block"><div class="q-text"><span class="q-num">1.</span>More than three hundred types of octopuses live in the ocean.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,true)">True</button><button class="opt-btn" onclick="checkTF(this,false)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">2.</span>An octopus has only one brain.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,false)">True</button><button class="opt-btn" onclick="checkTF(this,true)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">3.</span>Octopuses don’t have any bones.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,true)">True</button><button class="opt-btn" onclick="checkTF(this,false)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">4.</span>Swimming is easy work for octopuses.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,false)">True</button><button class="opt-btn" onclick="checkTF(this,true)">False</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">5.</span>If an octopus loses an arm, it can grow a new one.</div><div class="tf-options"><button class="opt-btn" onclick="checkTF(this,true)">True</button><button class="opt-btn" onclick="checkTF(this,false)">False</button></div><div class="feedback"></div></div>
+
+  <h3 style="color:var(--blue);margin-top:24px;">B · Multiple Choice 选择题</h3>
+  
+
+  <div class="q-block"><div class="q-text"><span class="q-num">1.</span>How long can it take for octopus eggs to hatch?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">two days</button><button class="opt-btn" onclick="checkTF(this,true)">two to twelve months or longer</button><button class="opt-btn" onclick="checkTF(this,false)">ten years</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">2.</span>What do suckers help octopuses do?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,true)">grab rocks and catch prey</button><button class="opt-btn" onclick="checkTF(this,false)">see in the dark</button><button class="opt-btn" onclick="checkTF(this,false)">sleep at night</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">3.</span>How do octopuses swim fast?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">They flap their arms like wings.</button><button class="opt-btn" onclick="checkTF(this,true)">They squirt water out of their siphon.</button><button class="opt-btn" onclick="checkTF(this,false)">They ride on whales.</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">4.</span>Which animals are predators of octopuses?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,true)">whales, seals, and large fish</button><button class="opt-btn" onclick="checkTF(this,false)">crabs and snails</button><button class="opt-btn" onclick="checkTF(this,false)">birds and bees</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">5.</span>Why does an octopus shoot dark ink?</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">to draw pictures</button><button class="opt-btn" onclick="checkTF(this,false)">to eat its food</button><button class="opt-btn" onclick="checkTF(this,true)">so predators can’t see it</button></div><div class="feedback"></div></div>
+
+  <h3 style="color:var(--blue);margin-top:24px;">C · Short Answer 简答题</h3>
+  
+
+  <div class="q-block short-answer"><div class="q-text"><span class="q-num">1.</span>What three things can an octopus shoot out of its siphon?</div><textarea placeholder="Type your answer here..."></textarea><br><button class="hint-btn" onclick="toggleHint(this)">💡 Show hint</button><div class="hint-box">Hint: Look at page 6. Water, waste, and …</div></div>
+<div class="q-block short-answer"><div class="q-text"><span class="q-num">2.</span>Name two ways octopuses stay safe from predators.</div><textarea placeholder="Type your answer here..."></textarea><br><button class="hint-btn" onclick="toggleHint(this)">💡 Show hint</button><div class="hint-box">Hint: Look at pages 13–14. They shoot ink, and they blend in with …</div></div>
+<div class="q-block short-answer"><div class="q-text"><span class="q-num">3.</span>Which octopus skill do you think is the most amazing? Why?</div><textarea placeholder="My answer is..."></textarea></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 4: PRACTICE
+  A: Word ↔ Meaning matching (built by JS from matchData)
+  B: Drag-and-drop fill in blanks (5 sentences, word bank)
+  C: Multiple choice "choose the correct word" (2–3 questions)
+  D: Chinese → English matching (built by JS from cnEnData)
+  E: English → Chinese matching (same data, reversed)
+  F: Sentence completion (type the answer, click Check)
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="3">
+  <div class="section-title"><div class="num">4</div><h2>Practice</h2></div>
+  <div class="section-sub">Practice the words in different ways!</div>
+
+  <h3 style="color:var(--blue);">A · Match Words and Meanings</h3>
+  <div class="practice-grid" id="matchGrid"></div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">B · Fill in the Blanks</h3>
+  <div class="card">
+    
+
+    <p>1. Mother octopuses watch their eggs until they <span class="dz" data-answer="hatch" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span>.</p>
+<p>2. The arms of octopuses are covered with <span class="dz" data-answer="suckers" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span>.</p>
+<p>3. Octopuses drop down on their <span class="dz" data-answer="prey" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span>.</p>
+<p>4. Octopuses can shoot dark <span class="dz" data-answer="ink" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span> out of their siphon.</p>
+<p>5. When predators attack, octopuses try to <span class="dz" data-answer="escape" ondrop="dropWord(event,this)" ondragover="event.preventDefault()" onclick="clickFillBlank(this)"></span>.</p>
+
+    <div class="word-bank" id="wordBank">
+      
+
+      <div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="prey">prey</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="escape">escape</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="hatch">hatch</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="ink">ink</div>
+<div class="word-chip" draggable="true" ondragstart="dragWord(event)" onclick="selectFillWord(this)" data-word="suckers">suckers</div>
+
+    </div>
+    <div style="margin-top:14px;"><button class="check-btn" onclick="checkFillBlanks()">Check Answers</button><button class="reset-btn" onclick="resetFillBlanks()">Reset</button></div>
+    <div class="feedback" id="fillFeedback"></div>
+  </div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">C · Choose the Correct Word</h3>
+  <div class="q-block"><div class="q-text"><span class="q-num">1.</span>Octopuses ___ water out of their siphon to swim fast.</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,true)">squirt</button><button class="opt-btn" onclick="checkTF(this,false)">hatch</button><button class="opt-btn" onclick="checkTF(this,false)">blend</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">2.</span>Whales and seals are ___ of octopuses.</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">prey</button><button class="opt-btn" onclick="checkTF(this,true)">predators</button><button class="opt-btn" onclick="checkTF(this,false)">suckers</button></div><div class="feedback"></div></div>
+<div class="q-block"><div class="q-text"><span class="q-num">3.</span>Octopuses can ___ in with the colors around them.</div><div class="mc-options"><button class="opt-btn" onclick="checkTF(this,false)">escape</button><button class="opt-btn" onclick="checkTF(this,false)">squirt</button><button class="opt-btn" onclick="checkTF(this,true)">blend</button></div><div class="feedback"></div></div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">D · Chinese → English 中译英</h3>
+  <div class="practice-grid" id="cnToEnGrid"></div>
+  <h3 style="color:var(--blue);margin-top:28px;">E · English → Chinese 英译中</h3>
+  <div class="practice-grid" id="enToCnGrid"></div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">F · Sentence Completion</h3>
+  
+
+  <div class="q-block"><div class="q-text">1. Near its head, an octopus has a tube called a ______.</div><input type="text" class="blank-input" id="sc1" placeholder="s_____"><button class="check-btn" style="padding:8px 18px;font-size:0.85rem;" onclick="checkSC('sc1','siphon')">Check</button></div>
+<div class="q-block"><div class="q-text">2. Octopuses are ______ animals!</div><input type="text" class="blank-input" id="sc2" placeholder="a______"><button class="check-btn" style="padding:8px 18px;font-size:0.85rem;" onclick="checkSC('sc2','amazing')">Check</button></div>
+<div class="q-block"><div class="q-text">3. The ______ sticks to their suckers.</div><input type="text" class="blank-input" id="sc3" placeholder="p___"><button class="check-btn" style="padding:8px 18px;font-size:0.85rem;" onclick="checkSC('sc3','prey')">Check</button></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 5: SPEAKING
+  3 levels: simple → sentence → open-ended
+  3 questions per level
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="4">
+  <div class="section-title"><div class="num">5</div><h2>Speaking</h2></div>
+  <div class="section-sub">Practice speaking out loud! 大声说出来！</div>
+
+  <div class="speak-level"><h3>🟢 Level 1 — Simple Answers</h3>
+    
+    <div class="speak-q"><span class="mic">🎤</span>Does an octopus have bones?</div>
+<div class="speak-q"><span class="mic">🎤</span>How many arms does an octopus have?</div>
+<div class="speak-q"><span class="mic">🎤</span>Can an octopus change colors?</div>
+  </div>
+  <div class="speak-level"><h3>🟡 Level 2 — Short Sentence Answers</h3>
+    <div class="speak-q"><span class="mic">🎤</span>How does an octopus catch its prey?</div>
+<div class="speak-q"><span class="mic">🎤</span>What can an octopus do when predators attack?</div>
+<div class="speak-q"><span class="mic">🎤</span>Where do octopuses live?</div>
+  </div>
+  <div class="speak-level"><h3>🔵 Level 3 — Open-Ended Questions</h3>
+    <div class="speak-q"><span class="mic">🎤</span>If you could have one octopus skill, which one would you choose? Why?</div>
+<div class="speak-q"><span class="mic">🎤</span>Why do you think octopuses need so many ways to stay safe?</div>
+<div class="speak-q"><span class="mic">🎤</span>Would you like to see an octopus in the sea? Why or why not?</div>
+  </div>
+
+  
+  <div class="card"><strong>Useful phrases:</strong> <em>Octopuses can ___. | They have ___. | First, ___. Then, ___. | When predators attack, octopuses ___. | If an octopus loses an arm, it can ___.</em></div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 6: WRITING
+  A: 2 sentence scrambles (words shuffled, click to rearrange)
+  B: 3 guided writing frames (fill-in-the-blank sentence starters)
+  C: Free paragraph (tracks which vocab words are used)
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="5">
+  <div class="section-title"><div class="num">6</div><h2>Writing</h2></div>
+  <div class="section-sub">Build from words to sentences to a paragraph!</div>
+
+  <h3 style="color:var(--blue);">A · Sentence Building — Unscramble</h3>
+  <div class="card">
+    
+    <p><strong>1.</strong> Tap the word groups to build the sentence.</p>
+    <div class="scramble-words" id="scramble1"></div>
+    <div class="answer-line" id="answer1"></div>
+    <button class="check-btn" onclick="checkScramble(1,'The arms of octopuses are covered with suckers')">Check</button>
+    <button class="reset-btn" onclick="resetScramble(1)">Reset</button>
+    <div class="feedback" id="scrambleFeedback1"></div>
+  </div>
+  <div class="card">
+    <p><strong>2.</strong> Tap the word groups to build the sentence.</p>
+    <div class="scramble-words" id="scramble2"></div>
+    <div class="answer-line" id="answer2"></div>
+    <button class="check-btn" onclick="checkScramble(2,'Octopuses can blend in with the colors around them')">Check</button>
+    <button class="reset-btn" onclick="resetScramble(2)">Reset</button>
+    <div class="feedback" id="scrambleFeedback2"></div>
+  </div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">B · Guided Writing — Sentence Frames</h3>
+  
+  <div class="frame">An octopus has <input type="text" placeholder="number"> arms and <input type="text" placeholder="number"> brains.</div>
+<div class="frame">When predators attack, an octopus can <input type="text" placeholder="action">.</div>
+<div class="frame">I think octopuses are amazing because they can <input type="text" placeholder="skill">.</div>
+
+  <h3 style="color:var(--blue);margin-top:28px;">C · Short Paragraph Writing</h3>
+  
+  <p>Write 3-4 sentences about the story. Use at least <strong>three</strong> vocabulary words: <em>amazing, hatch, siphon, suckers, prey, squirt, predators, escape, ink, blend</em>.</p>
+  <textarea class="paragraph" id="paragraphBox" placeholder="I read a story about..." oninput="updateWordCount()"></textarea>
+  <div class="word-counter" id="wordCounter">0 words</div>
+  <div class="vocab-tracker" id="vocabTracker">
+    
+    <span class="track-chip" data-word="amazing">amazing</span>
+<span class="track-chip" data-word="hatch">hatch</span>
+<span class="track-chip" data-word="siphon">siphon</span>
+<span class="track-chip" data-word="suckers">suckers</span>
+<span class="track-chip" data-word="prey">prey</span>
+<span class="track-chip" data-word="squirt">squirt</span>
+<span class="track-chip" data-word="predators">predators</span>
+<span class="track-chip" data-word="escape">escape</span>
+<span class="track-chip" data-word="ink">ink</span>
+<span class="track-chip" data-word="blend">blend</span>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  SECTION 7: REVIEW
+  4 review cards: vocabulary list · sentence patterns · key grammar · things to remember
+  + closing congratulations card
+═══════════════════════════════════════════════════════════ -->
+<section class="section" data-section="6">
+  <div class="section-title"><div class="num">7</div><h2>Review</h2></div>
+  <div class="section-sub">Great job! Here's everything you learned today.</div>
+  <div class="review-grid">
+    <div class="review-card card"><h3>📝 Today's Vocabulary</h3>
+      
+      <div class="star-word">amazing</div><div class="star-word">hatch</div><div class="star-word">siphon</div><div class="star-word">suckers</div><div class="star-word">prey ⭐</div><div class="star-word">squirt</div><div class="star-word">predators ⭐</div><div class="star-word">escape</div><div class="star-word">ink</div><div class="star-word">blend ⭐</div>
+    </div>
+    <div class="review-card card"><h3>🧩 Sentence Patterns</h3>
+      
+      <div class="pattern-line">Octopuses can ___.</div><div class="pattern-line">When predators attack, octopuses ___.</div><div class="pattern-line">If an octopus loses an arm, it can grow a new one.</div>
+    </div>
+    <div class="review-card card"><h3>📐 Key Grammar</h3>
+      
+      <div class="pattern-line">can + verb (ability): <em>Octopuses can swim fast. They can even use tools.</em></div><div class="pattern-line">Order words First / Then: <em>First, they take water into their body. Then, they squirt water out of their siphon.</em></div><div class="pattern-line">if + present, can + verb: <em>If an octopus loses an arm, it can grow a new one!</em></div>
+    </div>
+    <div class="review-card card"><h3>💭 Things to Remember</h3>
+      
+      <div class="pattern-line">Octopuses have eight arms, nine brains, and no bones, so they can fit into small spaces.</div><div class="pattern-line">They swim by squirting water out of their siphon, and catch prey with their suckers.</div><div class="pattern-line">To escape predators, they shoot ink, blend in with colors, and can even grow new arms.</div>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;margin-top:20px;">
+    
+    <h2 style="color:var(--teal-dark);margin:0;">🎉 Great work finishing The Amazing Octopus!</h2>
+    <p style="margin:8px 0 0;">You learned 10 new words and practiced reading, speaking, and writing. 做得好！</p>
+  </div>
+</section>
+
+<div class="footer-nav">
+  <button class="nav-btn secondary" id="prevBtn" onclick="changeSection(-1)">← Back</button>
+  <button class="nav-btn" id="nextBtn" onclick="changeSection(1)">Next →</button>
+</div>
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════════ */
+const sections=document.querySelectorAll('.section'),steps=document.querySelectorAll('.progress-step');let current=0;
+function showSection(i){sections.forEach((s,idx)=>s.classList.toggle('active',idx===i));steps.forEach((s,idx)=>s.classList.toggle('active',idx===i));document.getElementById('prevBtn').disabled=(i===0);document.getElementById('nextBtn').textContent=(i===sections.length-1)?'Finish ✓':'Next →';current=i;window.scrollTo({top:0,behavior:'smooth'});}
+function changeSection(dir){let n=current+dir;if(n<0)n=0;if(n>sections.length-1)return;showSection(n);}
+steps.forEach((s,idx)=>s.addEventListener('click',()=>showSection(idx)));showSection(0);
+
+/* ═══════════════════════════════════════════════════════════════
+   VOCAB CARDS
+═══════════════════════════════════════════════════════════════ */
+function toggleVocab(el){el.parentElement.classList.toggle('open');}
+
+/* ═══════════════════════════════════════════════════════════════
+   TRUE/FALSE & MULTIPLE CHOICE
+═══════════════════════════════════════════════════════════════ */
+function checkTF(btn,isCorrect){const g=btn.parentElement,fb=g.parentElement.querySelector('.feedback');if(g.classList.contains('answered'))return;g.classList.add('answered');Array.from(g.children).forEach(b=>b.classList.add('disabled'));if(isCorrect){btn.classList.add('correct');fb.textContent='✓ Correct!';fb.className='feedback correct-text';}else{btn.classList.add('wrong');fb.textContent='✗ Not quite!';fb.className='feedback wrong-text';Array.from(g.children).forEach(b=>{if(b!==btn&&b.getAttribute('onclick').includes('true'))b.classList.add('correct');});}}
+
+/* ═══════════════════════════════════════════════════════════════
+   HINTS
+═══════════════════════════════════════════════════════════════ */
+function toggleHint(btn){const box=btn.nextElementSibling;box.classList.toggle('show');btn.textContent=box.classList.contains('show')?'🙈 Hide hint':'💡 Show hint';}
+
+/* ═══════════════════════════════════════════════════════════════
+   MATCH: WORD ↔ MEANING  (Section 4A)
+═══════════════════════════════════════════════════════════════ */
+const matchData=[
+    {word:"amazing", meaning:"very surprising and wonderful"},
+  {word:"hatch", meaning:"to come out of an egg"},
+  {word:"siphon", meaning:"a tube near the head that shoots out water"},
+  {word:"suckers", meaning:"round parts on the arms that stick to things"},
+  {word:"prey", meaning:"animals that are hunted and eaten"},
+  {word:"squirt", meaning:"to shoot out water fast"},
+  {word:"predators", meaning:"animals that hunt and eat other animals"},
+  {word:"escape", meaning:"to get away from danger"},
+  {word:"ink", meaning:"a dark liquid an octopus shoots out"},
+  {word:"blend", meaning:"to look like the things around you and hide"},
+];
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildMatch(){const grid=document.getElementById('matchGrid');const words=matchData.map(d=>d.word);const meanings=shuffle(matchData.map(d=>d.meaning));let html='<div>';words.forEach(w=>html+=`<div class="match-item" data-type="word" data-val="${w}" onclick="selectMatch(this)">${w}</div>`);html+='</div><div>';meanings.forEach(m=>html+=`<div class="match-item" data-type="meaning" data-val="${m}" onclick="selectMatch(this)">${m}</div>`);html+='</div>';grid.innerHTML=html;}
+let selectedWord=null;
+function selectMatch(el){if(el.classList.contains('matched'))return;if(el.dataset.type==='word'){if(selectedWord)selectedWord.classList.remove('selected');selectedWord=el;el.classList.add('selected');}else{if(!selectedWord)return;const correct=matchData.find(d=>d.word===selectedWord.dataset.val).meaning;if(correct===el.dataset.val){selectedWord.classList.remove('selected');selectedWord.classList.add('matched');el.classList.add('matched');selectedWord=null;}else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);}}}
+buildMatch();
+
+/* ═══════════════════════════════════════════════════════════════
+   CHINESE ↔ ENGLISH MATCHING (Sections 4D & 4E)
+═══════════════════════════════════════════════════════════════ */
+const cnEnData=[
+    {en:"amazing", cn:"令人惊奇的；了不起的"},
+  {en:"hatch", cn:"孵化；破壳而出"},
+  {en:"siphon", cn:"（章鱼的）喷水管"},
+  {en:"suckers", cn:"吸盘"},
+  {en:"prey", cn:"猎物"},
+  {en:"squirt", cn:"喷出；喷射"},
+  {en:"predators", cn:"捕食者；天敌"},
+  {en:"escape", cn:"逃跑；逃脱"},
+  {en:"ink", cn:"墨汁"},
+  {en:"blend", cn:"融入；（与周围）混为一体"},
+];
+function buildCnEn(containerId,leftKey,rightKey){const grid=document.getElementById(containerId);const lefts=cnEnData.map(d=>d[leftKey]);const rights=shuffle(cnEnData.map(d=>d[rightKey]));let html='<div>';lefts.forEach(l=>html+=`<div class="match-item" data-type="left" data-val="${l}" onclick="selectCnEn(this,'${containerId}')">${l}</div>`);html+='</div><div>';rights.forEach(r=>html+=`<div class="match-item" data-type="right" data-val="${r}" onclick="selectCnEn(this,'${containerId}')">${r}</div>`);html+='</div>';grid.innerHTML=html;}
+const cnEnSelected={};
+function selectCnEn(el,containerId){if(el.classList.contains('matched'))return;const isLeft=containerId==='cnToEnGrid';const dk=isLeft?'cn':'en';const ok=isLeft?'en':'cn';if(el.dataset.type==='left'){if(cnEnSelected[containerId])cnEnSelected[containerId].classList.remove('selected');cnEnSelected[containerId]=el;el.classList.add('selected');}else{const sel=cnEnSelected[containerId];if(!sel)return;const pair=cnEnData.find(d=>d[dk]===sel.dataset.val);if(pair&&pair[ok]===el.dataset.val){sel.classList.remove('selected');sel.classList.add('matched');el.classList.add('matched');cnEnSelected[containerId]=null;}else{el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400);}}}
+buildCnEn('cnToEnGrid','cn','en');buildCnEn('enToCnGrid','en','cn');
+
+/* ═══════════════════════════════════════════════════════════════
+   SENTENCE COMPLETION (Section 4F)
+═══════════════════════════════════════════════════════════════ */
+function checkSC(id,answer){const input=document.getElementById(id);if(input.value.trim().toLowerCase()===answer.toLowerCase()){input.classList.remove('wrong');input.classList.add('correct');}else{input.classList.remove('correct');input.classList.add('wrong');}}
+
+/* ═══════════════════════════════════════════════════════════════
+   DRAG-AND-DROP FILL IN BLANK (Section 4B)
+═══════════════════════════════════════════════════════════════ */
+let fillSelected=null;
+function dragWord(ev){ev.dataTransfer.setData('text/plain',ev.target.dataset.word);ev.dataTransfer.setData('chipid',Array.from(document.querySelectorAll('.word-chip')).indexOf(ev.target));}
+function dropWord(ev,zone){ev.preventDefault();if(zone.classList.contains('filled'))return;const word=ev.dataTransfer.getData('text/plain');const chipIdx=ev.dataTransfer.getData('chipid');placeWordInZone(zone,word,document.querySelectorAll('.word-chip')[chipIdx]);}
+function selectFillWord(chip){if(chip.classList.contains('used'))return;if(fillSelected)fillSelected.classList.remove('selected');fillSelected=chip;chip.classList.add('selected');}
+function clickFillBlank(zone){if(zone.classList.contains('filled')||!fillSelected)return;placeWordInZone(zone,fillSelected.dataset.word,fillSelected);fillSelected.classList.remove('selected');fillSelected=null;}
+function placeWordInZone(zone,word,chip){zone.textContent=word;zone.classList.add('filled');if(chip)chip.classList.add('used');}
+function checkFillBlanks(){const zones=document.querySelectorAll('.dz');let correct=0;zones.forEach(z=>{if(z.textContent.trim().toLowerCase()===z.dataset.answer.toLowerCase()){z.style.background='#cdeede';z.style.borderColor='#3eb489';correct++;}else if(z.textContent.trim()!==''){z.style.background='#fbe0db';z.style.borderColor='#e8895c';}});const fb=document.getElementById('fillFeedback');fb.textContent=`You got ${correct} / ${zones.length} correct!`;fb.className=correct===zones.length?'feedback correct-text':'feedback wrong-text';}
+function resetFillBlanks(){document.querySelectorAll('.dz').forEach(z=>{z.textContent='';z.classList.remove('filled');z.style.background='';z.style.borderColor='';});document.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('used','selected'));document.getElementById('fillFeedback').textContent='';fillSelected=null;}
+
+/* ═══════════════════════════════════════════════════════════════
+   SENTENCE SCRAMBLE (Section 6A)
+   Each entry is an array of word/phrase chunks (will be shuffled).
+═══════════════════════════════════════════════════════════════ */
+const scrambleData={
+    1: ["The arms", "of octopuses", "are covered", "with suckers"],
+  2: ["Octopuses can", "blend in", "with the colors", "around them"]
+};
+function buildScramble(num){const container=document.getElementById('scramble'+num);const orig=scrambleData[num].join('|');let words=shuffle([...scrambleData[num]]);while(words.join('|')===orig)words=shuffle([...words]);container.innerHTML='';words.forEach(w=>{const chip=document.createElement('div');chip.className='scramble-chip';chip.textContent=w;chip.onclick=()=>moveChip(chip,num);container.appendChild(chip);});}
+function moveChip(chip,num){const al=document.getElementById('answer'+num);if(chip.parentElement.id==='scramble'+num)al.appendChild(chip);else document.getElementById('scramble'+num).appendChild(chip);}
+function checkScramble(num,correct){const al=document.getElementById('answer'+num);const built=Array.from(al.children).map(c=>c.textContent).join(' ');const fb=document.getElementById('scrambleFeedback'+num);if(built.toLowerCase()===correct.toLowerCase()){fb.textContent='✓ Correct! '+correct+'.';fb.className='feedback correct-text';}else{fb.textContent='✗ Not quite. Try rearranging!';fb.className='feedback wrong-text';}}
+function resetScramble(num){buildScramble(num);document.getElementById('answer'+num).innerHTML='';document.getElementById('scrambleFeedback'+num).textContent='';}
+buildScramble(1);buildScramble(2);
+
+/* ═══════════════════════════════════════════════════════════════
+   WORD COUNT + VOCAB TRACKER (Section 6C)
+═══════════════════════════════════════════════════════════════ */
+function updateWordCount(){const text=document.getElementById('paragraphBox').value;const words=text.trim().split(/\s+/).filter(Boolean);document.getElementById('wordCounter').textContent=words.length+' words';const lower=text.toLowerCase();document.querySelectorAll('.track-chip').forEach(chip=>chip.classList.toggle('used',lower.includes(chip.dataset.word.toLowerCase())));}
+</script>
+<!-- ===== STORY AUDIO (browser text-to-speech) ===== -->
+<style>
+  .audio-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;margin-bottom:16px;}
+  .audio-bar .audio-title{font-weight:800;color:var(--teal-dark);margin-right:auto;}
+  .audio-btn{border:none;cursor:pointer;font-family:inherit;font-weight:800;border-radius:999px;padding:8px 18px;font-size:0.9rem;background:linear-gradient(120deg,var(--teal),var(--teal-light));color:#fff;box-shadow:0 3px 10px rgba(31,122,114,0.3);}
+  .audio-btn.stop{background:linear-gradient(120deg,#e8895c,#ffb347);}
+  .audio-btn.speed{background:#fff;color:var(--teal-dark);border:2px solid var(--teal-light);box-shadow:none;}
+  .page-audio{float:right;border:none;background:#eaf4f2;border-radius:999px;width:38px;height:38px;font-size:1.15rem;cursor:pointer;margin-left:10px;}
+  .page-audio:hover{background:var(--teal-light);}
+  .story-card.reading{outline:3px solid var(--accent);background:#fffaf0;}
+</style>
+<script>
+(function(){
+  if(!('speechSynthesis' in window)||!document.querySelector('.story-card'))return;
+  var synth=window.speechSynthesis,slow=false,queue=[],playing=false,voice=null;
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.story-card'));
+  function pickVoice(){
+    var vs=synth.getVoices().filter(function(v){return /^en[-_]/i.test(v.lang);});
+    var pref=['Samantha','Google US English','Ava','Allison','Karen','Serena','Moira','Aria','Jenny'];
+    for(var i=0;i<pref.length;i++){var f=vs.find(function(v){return v.name.indexOf(pref[i])>-1;});if(f){voice=f;return;}}
+    voice=vs.find(function(v){return /en[-_]US/i.test(v.lang);})||vs[0]||null;
+  }
+  pickVoice();if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=pickVoice;
+  function textOf(card){
+    var t=card.querySelector('.story-text').cloneNode(true);
+    Array.prototype.forEach.call(t.querySelectorAll('.story-page-num,.page-audio'),function(n){n.remove();});
+    Array.prototype.forEach.call(t.querySelectorAll('br'),function(b){b.replaceWith(' ');});
+    return t.textContent.replace(/\s+/g,' ').trim();
+  }
+  function clearHL(){cards.forEach(function(c){c.classList.remove('reading');});}
+  function stopAll(){queue=[];playing=false;synth.cancel();clearHL();var p=document.getElementById('playAllBtn');if(p)p.textContent='▶ Play all pages';}
+  function speak(card,done){
+    var u=new SpeechSynthesisUtterance(textOf(card));
+    u.lang='en-US';u.rate=slow?0.6:0.85;u.pitch=1.05;if(voice)u.voice=voice;
+    clearHL();card.classList.add('reading');
+    u.onend=function(){card.classList.remove('reading');if(done)done();};
+    u.onerror=function(){card.classList.remove('reading');if(done)done();};
+    synth.speak(u);
+  }
+  function playOne(card){stopAll();setTimeout(function(){speak(card);},80);}
+  function next(){
+    if(!playing||!queue.length){stopAll();return;}
+    var c=queue.shift();c.scrollIntoView({behavior:'smooth',block:'center'});
+    speak(c,function(){if(playing)setTimeout(next,350);});
+  }
+  function playAll(){stopAll();playing=true;queue=cards.slice();document.getElementById('playAllBtn').textContent='⏸ Playing…';setTimeout(next,80);}
+  cards.forEach(function(card){
+    var b=document.createElement('button');b.className='page-audio';b.type='button';b.title='Listen to this page';b.textContent='🔊';
+    b.onclick=function(){playOne(card);};
+    var st=card.querySelector('.story-text');st.insertBefore(b,st.firstChild);
+  });
+  var sec=cards[0].closest('.section'),sub=sec.querySelector('.section-sub');
+  var bar=document.createElement('div');bar.className='audio-bar';
+  bar.innerHTML='<span class="audio-title">🎧 Listen to the story 听故事</span>'+
+    '<button type="button" class="audio-btn" id="playAllBtn">▶ Play all pages</button>'+
+    '<button type="button" class="audio-btn stop" id="stopBtn">■ Stop</button>'+
+    '<button type="button" class="audio-btn speed" id="speedBtn">🐢 Slow: OFF</button>';
+  sub.parentNode.insertBefore(bar,sub.nextSibling);
+  document.getElementById('playAllBtn').onclick=playAll;
+  document.getElementById('stopBtn').onclick=stopAll;
+  document.getElementById('speedBtn').onclick=function(){slow=!slow;this.textContent='🐢 Slow: '+(slow?'ON':'OFF');};
+  if(typeof window.showSection==='function'){var orig=window.showSection;window.showSection=function(i){stopAll();return orig(i);};}
+  window.addEventListener('pagehide',stopAll);
+})();
+</script>
+<!-- ===== END STORY AUDIO ===== -->
+</body>
+</html>
